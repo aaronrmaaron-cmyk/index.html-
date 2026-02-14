@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Untitled</title>
+    
+
+  </head>
+    
+  <body>
+  <!DOCTYPE html>
+
+<html lang="fr" class="bg-zinc-950 text-white">
+
+<head>
+
+  <meta charset="UTF-8">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+
+  <meta name="google-site-verification" content="wtU5WV-Z6hfrwpa1gj1rl78zFkwPNlo37OyVQlVs-Z8" />
+
+  <title>RBX Hak00r - Scripts Officiel</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+  <style>
+
+    body { scroll-behavior: smooth; overscroll-behavior: none; padding-bottom: 80px; }
+
+    .scrollbar-hide::-webkit-scrollbar { display: none; }
+
+    .script-card {
+
+      border-radius: 12px;
+
+      overflow: hidden;
+
+      border: 1px solid #27272a;
+
+      background: #111113;
+
+      cursor: pointer;
+
+      margin-bottom: 16px;
+
+      width: 100%;
+
+      transition: 0.2s;
+
+    }
+
+    .script-card:hover { border-color: #3b82f6; }
+
+    .script-card img {
+
+      width: 100%;
+
+      height: 160px;
+
+      object-fit: cover;
+
+      display: block;
+
+      background: #1a1a1a;
+
+    }
+
+    .script-card .content { padding: 12px; }
+
+    .script-card .title { font-weight: bold; font-size: 0.9rem; margin-bottom: 4px; color: #fff; }
+
+    .script-card .desc { color: #a1a1aa; font-size: 0.75rem; line-height: 1.2; height: 2.4em; overflow: hidden; }
+
+    
+
+    .sticky-nav {
+
+      position: sticky;
+
+      top: 0;
+
+      z-index: 50;
+
+      background-color: rgba(9, 9, 11, 0.95);
+
+      backdrop-filter: blur(10px);
+
+      border-bottom: 1px solid #27272a;
+
+    }
+
+  </style>
+
+</head>
+
+<body class="bg-zinc-950 text-white min-h-screen">
+
+<div class="sticky-nav py-4">
+
+  <div class="max-w-7xl mx-auto px-4 flex flex-col gap-4">
+
+    <div class="flex justify-between items-center">
+
+      <h1 class="text-3xl font-bold text-blue-500">RBX <span class="text-white">Hak00r</span></h1>
+
+      <a href="https://discord.gg/FaKezYbC7" target="_blank" class="text-blue-400 hover:text-blue-300">
+
+        <i class="fa-brands fa-discord text-3xl"></i>
+
+      </a>
+
+    </div>
+
+    <input id="searchInput" type="text" placeholder="Rechercher un script..." class="w-full bg-zinc-800 border border-zinc-700 rounded-full px-5 py-3 text-base focus:outline-none focus:border-blue-500">
+
+  </div>
+
+</div>
+
+<main class="max-w-7xl mx-auto px-4 py-6">
+
+  <section class="mb-8">
+
+    <h3 class="font-bold text-xl mb-4">Catégories</h3>
+
+    <div class="flex overflow-x-auto gap-3 pb-3 scrollbar-hide snap-x">
+
+      <button onclick="filterByCategory('all')" class="px-6 py-2 rounded-full bg-zinc-800 hover:bg-blue-600 transition-all whitespace-nowrap">Tous</button>
+
+      <button onclick="filterByCategory('Blox Fruits')" class="px-6 py-2 rounded-full bg-zinc-800 hover:bg-blue-600 transition-all whitespace-nowrap">Blox Fruits</button>
+
+      <button onclick="filterByCategory('Universal')" class="px-6 py-2 rounded-full bg-zinc-800 hover:bg-blue-600 transition-all whitespace-nowrap">Universal</button>
+
+      <button onclick="filterByCategory('Doors')" class="px-6 py-2 rounded-full bg-zinc-800 hover:bg-blue-600 transition-all whitespace-nowrap">Doors</button>
+
+      <button onclick="filterByCategory('Brookhaven RP')" class="px-6 py-2 rounded-full bg-zinc-800 hover:bg-blue-600 transition-all whitespace-nowrap">Brookhaven</button>
+
+      <button onclick="filterByCategory('Fisch')" class="px-6 py-2 rounded-full bg-zinc-800 hover:bg-blue-600 transition-all whitespace-nowrap">Fisch</button>
+
+    </div>
+
+  </section>
+
+  <div id="scriptsGrid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4"></div>
+
+</main>
+
+<div id="detailModal" class="hidden fixed inset-0 bg-black/95 flex items-center justify-center z-[100] p-4">
+
+  <div class="bg-zinc-900 border border-zinc-800 rounded-2xl w-full max-w-lg p-6 max-h-[90vh] overflow-y-auto relative">
+
+    <button onclick="closeModal()" class="absolute top-4 right-4 text-3xl text-zinc-400 hover:text-white">&times;</button>
+
+    <img id="detailImage" class="w-full h-48 object-cover rounded-xl mb-4">
+
+    <h2 id="detailTitle" class="text-2xl font-bold mb-1"></h2>
+
+    <span id="detailCategory" class="text-xs font-bold text-blue-400 mb-4 inline-block"></span>
+
+    <p id="detailDesc" class="text-zinc-400 text-sm mb-6"></p>
+
+    <div class="bg-black/50 p-4 rounded-xl border border-zinc-800">
+
+        <button onclick="copyCode()" id="copyBtn" class="w-full bg-blue-600 py-2 rounded-lg font-bold mb-2 hover:bg-blue-500 transition-all">Copier le Script</button>
+
+        <pre id="detailCode" class="text-[10px] text-green-500 overflow-x-auto"></pre>
+
+    </div>
+
+  </div>
+
+</div>
+
+<script>
+
+const scripts = [
+
+  { title: "Redz Hub V3", description: "Auto Farm, Mirage, Race V4, Auto Raid", image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS-RulJd070HCzi57ahYyCFFFKO66p7pM_b5FtLIsrHNPcVIEatQeEZYDo&s", category: "Blox Fruits", code: "loadstring(game:HttpGet('https://raw.githubusercontent.com/REDzHUB/BloxFruits/main/redz9999'))()" },
+
+  { title: "Infinity Yield", description: "Fly, Noclip, Speed, Invisible, Admin", image: "https://raw.githubusercontent.com/EdgeIY/infinityyield/master/icon.png", category: "Universal", code: "loadstring(game:HttpGet('https://raw.githubusercontent.com/EdgeIY/infinityyield/master/source'))()" },
+
+  { title: "Hop Hub Doors", description: "ESP, God Mode, Auto Win, Entity Finder", image: "https://www.roblox-scripter.com/wp-content/uploads/elementor/thumbs/doors-aussie-wire-r1jckeei2vkmhz9pxolgu1opi9h5bvmjjcv872u4z0.webp", category: "Doors", code: "loadstring(game:HttpGet('https://raw.githubusercontent.com/HopHub/Doors/main/HopHub.lua'))()" },
+
+  { title: "Tbao Hub", description: "Auto Farm Level 2550, Fruit Sniper", image: "https://xenoscripts.com/uploads/images/68e212962838a-tbao-hub-hypershoot-script.png", category: "Blox Fruits", code: "loadstring(game:HttpGet('https://raw.githubusercontent.com/tbao143/tbao/main/Tbao.lua'))()" },
+
+  { title: "Blade Ball Parry", description: "Perfect Parry, Aimbot, Visuals", image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRJNDhgnYPL26vdCC3WC7HfD2FwvGGjjUfX7sijigfogVaF1skslfyu-oI&s", category: "Blade Ball", code: "loadstring(game:HttpGet('https://raw.githubusercontent.com/BladeBall/Parry/main/Perfect.lua'))()" },
+
+  { title: "Da Hood God Mode", description: "Invisible, Infinite Ammo, Teleport", image: "https://i.ytimg.com/vi/D6vVAT6YjXM/hq720.jpg", category: "Da Hood", code: "loadstring(game:HttpGet('https://raw.githubusercontent.com/DaHood/GodMode/main/Main.lua'))()" },
+
+  { title: "Dress To Impress Auto", description: "Auto Vote, Perfect Outfit, Speed", image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSW8lJ96VEctyKHTsFS9ZqAMaKLv0f6nr4GGEblonjDOVKakALnBquv3Q8o&s", category: "Dress To Impress", code: "loadstring(game:HttpGet('https://raw.githubusercontent.com/DTI/Auto/main/Main.lua'))()" },
+
+  { title: "Fisch Auto Farm", description: "Auto Fish, Rare Fish, Sell All", image: "https://i.ytimg.com/vi/H0NzFYu5Hs8/hq720.jpg", category: "Fisch", code: "loadstring(game:HttpGet('https://raw.githubusercontent.com/Fisch/AutoFarm/main/Main.lua'))()" },
+
+  { title: "Adopt Me! Auto", description: "Auto Hatch, Auto Sell, Infinite Money", image: "https://i.ytimg.com/vi/DRCZlXe-sS4/maxresdefault.jpg", category: "Adopt Me!", code: "loadstring(game:HttpGet('https://raw.githubusercontent.com/AdoptMe/Auto/main/Main.lua'))()" },
+
+  { title: "Murder Mystery 2 ESP", description: "Murder ESP, Sheriff ESP, Wallhack", image: "https://i.ytimg.com/vi/zu2GUIKm8wI/hq720.jpg", category: "Murder Mystery 2", code: "loadstring(game:HttpGet('https://raw.githubusercontent.com/MM2/ESP/main/Main.lua'))()" },
+
+  { title: "Jailbreak God Mode", description: "Infinite Cash, Fly, Teleport, NoClip", image: "https://i.ytimg.com/vi/MELU08x43nQ/hq720.jpg", category: "Jailbreak", code: "loadstring(game:HttpGet('https://raw.githubusercontent.com/Jailbreak/God/main/Main.lua'))()" },
+
+  { title: "Brookhaven Admin", description: "Fly, Noclip, Teleport, Give Items", image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS_kFrdcCLJNV8UQQjNgZKy2RPkncAi9HpQd2XQMATabDResQDdze4X-q_P&s", category: "Brookhaven RP", code: "loadstring(game:HttpGet('https://raw.githubusercontent.com/BrookhavenAdmin/main.lua'))()" },
+
+  { title: "Ban Hammer", description: "A hammer that bans players instantly", image: "https://i.ytimg.com/vi/rgCi6xckW9k/maxresdefault.jpg", category: "Universal", code: 'loadstring(game:HttpGet("https://rawscripts.net/raw/Universal-Script-Ban-Hammer-Script-58232"))()' },
+
+  { title: "All Seeing Hand", description: "Hand that does everything for you automatically", image: "https://tse4.mm.bing.net/th/id/OIP.YLDYLVGTbP6ToK6Bh9T_2gHaEK", category: "Universal", code: 'loadstring(game:HttpGet("https://rawscripts.net/raw/Universal-Script-All-seeing-hand-45834"))()' },
+
+  { title: "REWORK Hexagon", description: "Brookhaven RP Premium Unlocked, Troll", image: "https://i.ytimg.com/vi/nA76gcpDZtc/maxresdefault.jpg", category: "Brookhaven RP", code: 'loadstring(game:HttpGet("https://raw.githubusercontent.com/nxvap/hexagon/refs/heads/main/brookhaven"))()' },
+
+  { title: "gui hak00r", description: "Best backdoor script prison life and universal", image: "https://tse1.mm.bing.net/th/id/OIP.Z2wFGtKV8fizbN_23t36gwHaE7", category: "Universal", code: "loadstring(game:HttpGet('https://raw.githubusercontent.com/DozeIsOkLol/UILibarySource/refs/heads/main/Orion'))()" }
+
+];
+
+function renderScripts(data = scripts) {
+
+  const grid = document.getElementById('scriptsGrid');
+
+  grid.innerHTML = '';
+
+  data.forEach(s => {
+
+    const div = document.createElement('div');
+
+    div.className = 'script-card';
+
+    div.innerHTML = `
+
+      <img src="${s.image}" alt="${s.title}" onerror="this.src='https://via.placeholder.com/180x180/111113/ffffff?text=RBX'">
+
+      <div class="content">
+
+        <h3 class="title">${s.title}</h3>
+
+        <p class="desc">${s.description}</p>
+
+      </div>`;
+
+    div.onclick = () => openModal(s);
+
+    grid.appendChild(div);
+
+  });
+
+}
+
+function openModal(s) {
+
+  document.getElementById('detailImage').src = s.image;
+
+  document.getElementById('detailTitle').textContent = s.title;
+
+  document.getElementById('detailCategory').textContent = s.category;
+
+  document.getElementById('detailDesc').textContent = s.description;
+
+  document.getElementById('detailCode').textContent = s.code;
+
+  document.getElementById('detailModal').classList.remove('hidden');
+
+}
+
+function closeModal() { document.getElementById('detailModal').classList.add('hidden'); }
+
+function copyCode() {
+
+  const code = document.getElementById('detailCode').textContent;
+
+  navigator.clipboard.writeText(code).then(() => {
+
+    const btn = document.getElementById('copyBtn');
+
+    btn.textContent = "Copié !";
+
+    setTimeout(() => btn.textContent = "Copier le Script", 2000);
+
+  });
+
+}
+
+document.getElementById('searchInput').addEventListener('input', e => {
+
+  const val = e.target.value.toLowerCase();
+
+  renderScripts(scripts.filter(s => s.title.toLowerCase().includes(val) || s.category.toLowerCase().includes(val)));
+
+});
+
+function filterByCategory(cat) {
+
+  if (cat === 'all') renderScripts(scripts);
+
+  else renderScripts(scripts.filter(s => s.category === cat));
+
+}
+
+renderScripts();
+
+</script>
+
+</body>
+
+</html>
+    
+  </body>
+  
+</html>
